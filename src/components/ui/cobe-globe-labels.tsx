@@ -32,12 +32,13 @@ export function GlobeLabels({
   const dragOffset = useRef({ phi: 0, theta: 0 });
   const phiOffsetRef = useRef(0);
   const thetaOffsetRef = useRef(0);
-  const isPausedRef = useRef(false);
+  const isDraggingRef = useRef(false);
+  const isVisibleRef = useRef(true);
 
   const handlePointerDown = useCallback((e: ReactPointerEvent<HTMLCanvasElement>) => {
     pointerInteracting.current = { x: e.clientX, y: e.clientY };
     if (canvasRef.current) canvasRef.current.style.cursor = "grabbing";
-    isPausedRef.current = true;
+    isDraggingRef.current = true;
   }, []);
 
   const handlePointerUp = useCallback(() => {
@@ -48,7 +49,7 @@ export function GlobeLabels({
     }
     pointerInteracting.current = null;
     if (canvasRef.current) canvasRef.current.style.cursor = "grab";
-    isPausedRef.current = false;
+    isDraggingRef.current = false;
   }, []);
 
   useEffect(() => {
@@ -105,7 +106,7 @@ export function GlobeLabels({
       });
 
       function animate() {
-        if (!isPausedRef.current) phi += speed;
+        if (isVisibleRef.current && !isDraggingRef.current) phi += speed;
         globe!.update({
           phi: phi + phiOffsetRef.current + dragOffset.current.phi,
           theta: 0.25 + thetaOffsetRef.current + dragOffset.current.theta,
@@ -137,6 +138,21 @@ export function GlobeLabels({
     };
   }, [markers, speed]);
 
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+      },
+      { threshold: 0.05, rootMargin: "100px" },
+    );
+
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className={`relative aspect-square w-full select-none ${className}`}>
       <canvas
@@ -150,7 +166,7 @@ export function GlobeLabels({
           opacity: 0,
           transition: "opacity 1s ease",
           borderRadius: "50%",
-          touchAction: "none",
+          touchAction: "pan-y",
         }}
       />
     </div>

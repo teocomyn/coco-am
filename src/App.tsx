@@ -41,7 +41,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Header />
-      <div className="pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0">
+      <div>
         {children}
         <Footer />
       </div>

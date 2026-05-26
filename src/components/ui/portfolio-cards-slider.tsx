@@ -196,7 +196,8 @@ export function PortfolioCardsSlider({
             drag="x"
             dragConstraints={{ right: 0, left: -width }}
             dragElastic={0.08}
-            style={{ x }}
+            dragListener={width > 0}
+            style={{ x, touchAction: "pan-y pinch-zoom" }}
             className="flex gap-5"
           >
             {items.map((item) => (

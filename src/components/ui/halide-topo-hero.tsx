@@ -88,7 +88,7 @@ export function HalideTopoHero({
   return (
     <section
       className={cn(
-        "relative min-h-[100svh] overflow-hidden bg-cocoam-dark text-cocoam-cream",
+        "relative min-h-[100dvh] overflow-hidden bg-cocoam-dark text-cocoam-cream",
         className,
       )}
     >
@@ -100,7 +100,7 @@ export function HalideTopoHero({
       </svg>
 
       <div
-        className="pointer-events-none fixed inset-0 z-[100] opacity-[0.12]"
+        className="pointer-events-none absolute inset-0 z-[1] opacity-[0.12]"
         style={{ filter: "url(#halide-grain)" }}
         aria-hidden="true"
       />

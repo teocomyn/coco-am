@@ -8,11 +8,17 @@ interface ScrollRevealProps {
 
 export function ScrollReveal({ children, className = "", delay = 0 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const [visible, setVisible] = useState(reduceMotion);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || reduceMotion) {
+      setVisible(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -21,20 +27,20 @@ export function ScrollReveal({ children, className = "", delay = 0 }: ScrollReve
           observer.unobserve(el);
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.08 },
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [reduceMotion]);
 
   return (
     <div
       ref={ref}
-      className={`transition-all duration-[400ms] ease-out ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+      className={`transition-opacity duration-500 ease-out ${
+        visible ? "opacity-100" : "opacity-0"
       } ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
+      style={reduceMotion ? undefined : { transitionDelay: `${delay}ms` }}
     >
       {children}
     </div>
