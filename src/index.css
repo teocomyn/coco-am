@@ -6,11 +6,27 @@
   --color-cocoam-cream: #fdfaf0;
   --color-cocoam-dark: #1a1a1a;
   --font-sans: "Montserrat", system-ui, sans-serif;
+
+  --spacing-section: clamp(4.5rem, 7vw, 7.5rem);
+  --spacing-section-join: clamp(2.75rem, 4.5vw, 4.5rem);
+  --spacing-header: 4.75rem;
+  --spacing-stack-sm: clamp(1rem, 2vw, 1.25rem);
+  --spacing-stack-md: clamp(1.5rem, 2.5vw, 2rem);
+  --spacing-stack-lg: clamp(2.5rem, 4vw, 3.5rem);
+  --spacing-stack-xl: clamp(3rem, 5vw, 4.5rem);
+  --spacing-inline: clamp(1.25rem, 4vw, 4rem);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--spacing-header) + env(safe-area-inset-top));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
@@ -21,11 +37,124 @@
   ::selection {
     background-color: color-mix(in srgb, var(--color-cocoam-red) 25%, transparent);
   }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cocoam-red);
+    outline-offset: 2px;
+  }
 }
 
 @layer utilities {
+  /* ── Section shell ───────────────────────────────────────── */
+  .section {
+    padding-inline: var(--spacing-inline);
+    padding-block: var(--spacing-section);
+  }
+
+  .section-inner {
+    width: 100%;
+  }
+
+  /* Same tone: avoid double vertical gap between sections */
+  .section-cream + .section-cream,
+  .section-beige + .section-beige {
+    padding-top: var(--spacing-section-join);
+  }
+
+  /* Tone change: balanced split, sharp color edge (no white band) */
+  .section-cream + .section-beige,
+  .section-beige + .section-cream {
+    padding-top: var(--spacing-section-join);
+  }
+
+  .section-cream:has(+ .section-beige),
+  .section-beige:has(+ .section-cream) {
+    padding-bottom: var(--spacing-section-join);
+  }
+
+  .section-beige + .section-red,
+  .section-cream + .section-red {
+    padding-top: var(--spacing-section-join);
+  }
+
+  .section-beige:has(+ .section-red),
+  .section-cream:has(+ .section-red) {
+    padding-bottom: var(--spacing-section-join);
+  }
+
+  .section-red + .section-red,
+  .section-red + footer.site-footer {
+    padding-top: var(--spacing-section-join);
+  }
+
+  .section-red:has(+ footer.site-footer),
+  .section-red:has(+ .section-red) {
+    padding-bottom: var(--spacing-section-join);
+  }
+
+  footer.site-footer {
+    padding-inline: var(--spacing-inline);
+    padding-top: var(--spacing-section-join);
+    padding-bottom: clamp(2.5rem, 4vw, 3.5rem);
+  }
+
+  /* ── Legacy alias (horizontal only when nested) ──────────── */
   .section-padding {
-    @apply px-6 py-20 md:px-10 md:py-28 lg:px-16 lg:py-32;
+    padding-inline: var(--spacing-inline);
+    padding-block: var(--spacing-section);
+  }
+
+  /* Hero → first section */
+  .section-hero + .section-cream {
+    padding-top: var(--spacing-section-join);
+  }
+
+  .section-hero {
+    padding-bottom: 0;
+  }
+
+  main > section:first-child + .section-cream,
+  main > section:first-child + .section-beige {
+    padding-top: var(--spacing-section-join);
+  }
+
+  .section-padding-x {
+    padding-inline: var(--spacing-inline);
+  }
+
+  /* ── Page offset under fixed header ──────────────────────── */
+  .section.page-offset-top,
+  main.page-offset-top.section {
+    padding-top: calc(var(--spacing-header) + env(safe-area-inset-top) + var(--spacing-section-join));
+  }
+
+  .page-offset-top {
+    padding-top: calc(var(--spacing-header) + env(safe-area-inset-top) + var(--spacing-section-join));
+  }
+
+  /* ── Vertical rhythm inside sections ─────────────────────── */
+  .stack-sm {
+    margin-top: var(--spacing-stack-sm);
+  }
+
+  .stack-md {
+    margin-top: var(--spacing-stack-md);
+  }
+
+  .stack-lg {
+    margin-top: var(--spacing-stack-lg);
+  }
+
+  .stack-xl {
+    margin-top: var(--spacing-stack-xl);
+  }
+
+  .section-intro {
+    max-width: 48rem;
+  }
+
+  .section-eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.28em] text-cocoam-red;
   }
 
   .container-narrow {
@@ -43,6 +172,34 @@
 
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
+  }
+
+  /* ── Fixed header (stable, no scroll reflow) ─────────────── */
+  .site-header {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 50;
+    padding-top: env(safe-area-inset-top);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-cocoam-beige) 70%, transparent);
+    background-color: var(--color-cocoam-cream);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--color-cocoam-dark) 4%, transparent);
+    contain: layout style;
+    transform: translateZ(0);
+  }
+
+  .site-header__inner {
+    display: flex;
+    height: var(--spacing-header);
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-inline: var(--spacing-inline);
+  }
+
+  .site-header__drawer {
+    top: calc(var(--spacing-header) + env(safe-area-inset-top));
+    max-height: calc(100dvh - var(--spacing-header) - env(safe-area-inset-top));
   }
 }
 

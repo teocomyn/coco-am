@@ -3,9 +3,11 @@ import {
   HERO_CONTENT,
   HERO_FLOATING_CARDS,
   HERO_HEADLINE,
+  CTA_LABEL,
 } from "@/data/content";
 import { Button } from "@/components/ui/Button";
 import { CocoamSymbol } from "@/components/ui/Logo";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 
 function FloatingCard({
   card,
@@ -67,11 +69,14 @@ function FloatingCard({
         }`}
       >
         <div className="relative aspect-[4/3] overflow-hidden">
-          <img
+          <OptimizedImage
             src={card.image}
-            alt=""
+            alt={card.title}
+            width={400}
+            height={300}
+            priority={index === 0}
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            loading="lazy"
+            sizes="(max-width: 1280px) 82vw, 300px"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-cocoam-dark/25 via-transparent to-transparent opacity-60" />
           <span className="absolute left-3 top-3 rounded-sm bg-cocoam-red px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-cocoam-cream">
@@ -228,7 +233,7 @@ function HeroIntro({
         }`}
       >
         <Button href="/contact" className="w-full sm:w-auto">
-          Échanger avec l'équipe
+          {CTA_LABEL}
         </Button>
         <Button
           variant="outline"
@@ -244,9 +249,9 @@ function HeroIntro({
 
 function DesktopHeroStage({ reducedMotion }: { reducedMotion: boolean }) {
   return (
-    <div className="mx-auto hidden w-full max-w-6xl py-12 xl:block xl:py-16">
+    <div className="mx-auto hidden w-full max-w-6xl py-8 xl:block xl:py-10">
       <div className="grid grid-cols-[10rem_1fr_10rem] items-start gap-6 2xl:grid-cols-[11rem_1fr_11rem] 2xl:gap-10">
-        {/* Carte gauche — colonne dédiée, ne chevauche pas le texte */}
+        {/* Carte gauche, colonne dédiée, ne chevauche pas le texte */}
         <div className="flex justify-end pt-16">
           <FloatingCard
             card={HERO_FLOATING_CARDS[0]}
@@ -295,12 +300,12 @@ export function HeroSection() {
   const reducedMotion = useReducedMotion();
 
   return (
-    <section className="relative flex w-full flex-col overflow-hidden bg-cocoam-cream pt-24 sm:pt-28 xl:pt-28">
+    <section className="section-hero relative flex w-full flex-col overflow-hidden bg-cocoam-cream pt-[calc(var(--spacing-header)+env(safe-area-inset-top)+1.5rem)] sm:pt-[calc(var(--spacing-header)+env(safe-area-inset-top)+2rem)] xl:pt-[calc(var(--spacing-header)+env(safe-area-inset-top)+2.5rem)]">
       {/* Fond atmosphérique desktop */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_40%,rgba(232,221,177,0.45),transparent_70%),radial-gradient(circle_at_15%_20%,rgba(163,25,32,0.05),transparent_40%),radial-gradient(circle_at_85%_75%,rgba(163,25,32,0.03),transparent_35%)]" />
       <div className="pointer-events-none absolute inset-0 hidden xl:block bg-[linear-gradient(to_bottom,transparent_0%,transparent_85%,rgba(253,250,240,0.8)_100%)]" />
 
-      <main className="relative z-10 mx-auto w-full max-w-[100rem] flex-1 px-5 pb-8 sm:px-6 xl:px-8 xl:pb-0">
+      <main className="relative z-10 mx-auto w-full max-w-[100rem] flex-1 section-padding-x pb-[var(--spacing-section-join)] sm:pb-[var(--spacing-section-join)] xl:pb-[var(--spacing-section-join)]">
         {/* Mobile & tablette */}
         <div className="space-y-8 xl:hidden">
           <div className="space-y-2">
@@ -309,8 +314,8 @@ export function HeroSection() {
             ))}
           </div>
           <HeroIntro align="left" />
-          <div className="-mx-5 sm:-mx-6">
-            <div className="flex gap-4 overflow-x-auto px-5 pb-1 scrollbar-hide snap-x snap-mandatory sm:px-6">
+          <div className="-mx-[var(--spacing-inline)] sm:-mx-[var(--spacing-inline)]">
+            <div className="flex gap-4 overflow-x-auto section-padding-x pb-1 scrollbar-hide snap-x snap-mandatory">
               {HERO_FLOATING_CARDS.map((card, index) => (
                 <FloatingCard
                   key={card.title}
@@ -322,7 +327,7 @@ export function HeroSection() {
                 />
               ))}
             </div>
-            <p className="mt-3 px-5 text-xs text-cocoam-dark/45 sm:px-6">
+            <p className="mt-3 section-padding-x text-xs text-cocoam-dark/45">
               Glissez pour découvrir nos opérations →
             </p>
           </div>

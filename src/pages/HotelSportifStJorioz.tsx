@@ -1,17 +1,18 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { HOTEL_SPORTIF_PROJECT } from "@/data/content";
+import { CTA_LABEL, HOTEL_SPORTIF_PROJECT } from "@/data/content";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { usePageMeta } from "@/hooks/usePageMeta";
 
 const project = HOTEL_SPORTIF_PROJECT;
 
 export function HotelSportifStJorioz() {
+  usePageMeta();
+
   useEffect(() => {
-    document.title = "Hôtel Sportif St Jorioz — COCOAM";
-    return () => {
-      document.title = "COCOAM - Investissement et club-deals hôteliers";
-    };
+    window.scrollTo(0, 0);
   }, []);
 
   return (
@@ -22,16 +23,20 @@ export function HotelSportifStJorioz() {
           src={project.images.hero}
           alt=""
           className="absolute inset-0 h-full w-full object-cover object-center"
+          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-cocoam-dark/80 via-cocoam-dark/35 to-cocoam-dark/20" />
 
-        <div className="container-wide relative z-10 flex min-h-[70vh] flex-col justify-end px-6 pb-12 pt-[calc(4.75rem+env(safe-area-inset-top))] md:min-h-[78vh] md:px-10 md:pb-16 lg:px-16 lg:pt-[calc(6.5rem+env(safe-area-inset-top))]">
-          <Link
-            to="/#opportunites"
-            className="mb-8 inline-flex w-max text-sm font-medium text-cocoam-cream/80 transition-colors hover:text-cocoam-cream"
-          >
-            ← Retour aux opportunités
-          </Link>
+        <div className="section-padding-x container-wide relative z-10 mx-auto flex min-h-[70vh] flex-col justify-end pb-12 pt-[calc(var(--spacing-header)+env(safe-area-inset-top)+1rem)] md:min-h-[78vh] md:pb-14 lg:pt-[calc(var(--spacing-header)+env(safe-area-inset-top)+1.5rem)]">
+          <Breadcrumbs
+            variant="dark"
+            className="mb-8"
+            items={[
+              { label: "Accueil", href: "/" },
+              { label: "Opportunités", href: "/#opportunites" },
+              { label: project.name },
+            ]}
+          />
 
           <span className="mb-4 inline-flex w-max rounded-sm bg-cocoam-red px-3 py-1 text-xs font-bold uppercase tracking-wider text-cocoam-cream">
             {project.badge}
@@ -50,8 +55,8 @@ export function HotelSportifStJorioz() {
       </section>
 
       {/* Intro + chiffres clés */}
-      <section className="section-padding border-b border-cocoam-beige/60">
-        <div className="container-wide mx-auto max-w-5xl">
+      <section className="section section-cream border-b border-cocoam-beige/60">
+        <div className="section-inner container-wide mx-auto max-w-5xl">
           <ScrollReveal>
             <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
               <div>
@@ -85,12 +90,12 @@ export function HotelSportifStJorioz() {
       </section>
 
       {/* Galerie */}
-      <section className="section-padding bg-cocoam-beige/25">
-        <div className="container-wide mx-auto max-w-6xl">
+      <section className="section section-beige">
+        <div className="section-inner container-wide mx-auto max-w-6xl">
           <ScrollReveal>
             <h2 className="text-3xl font-bold text-cocoam-dark md:text-4xl">Le projet</h2>
             <p className="mt-4 max-w-2xl text-cocoam-dark/65">
-              Perspectives architecturales du futur Hôtel Sportif — extension contemporaine
+              Perspectives architecturales du futur Hôtel Sportif, extension contemporaine
               adossée à l'identité alpine du site.
             </p>
           </ScrollReveal>
@@ -115,8 +120,8 @@ export function HotelSportifStJorioz() {
       </section>
 
       {/* Concept */}
-      <section className="section-padding">
-        <div className="container-wide mx-auto max-w-5xl">
+      <section className="section section-cream">
+        <div className="section-inner container-wide mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="text-3xl font-bold text-cocoam-dark md:text-4xl">Le concept</h2>
           </ScrollReveal>
@@ -146,8 +151,8 @@ export function HotelSportifStJorioz() {
       </section>
 
       {/* Partenaires */}
-      <section className="section-padding border-y border-cocoam-beige/60 bg-cocoam-beige/20">
-        <div className="container-wide mx-auto max-w-5xl">
+      <section className="section section-beige border-y border-cocoam-beige/60">
+        <div className="section-inner container-wide mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="text-2xl font-bold text-cocoam-dark md:text-3xl">
               Partenaires du projet
@@ -167,8 +172,8 @@ export function HotelSportifStJorioz() {
       </section>
 
       {/* Localisation */}
-      <section className="section-padding">
-        <div className="container-wide mx-auto max-w-5xl">
+      <section className="section section-cream">
+        <div className="section-inner container-wide mx-auto max-w-5xl">
           <ScrollReveal>
             <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
               <div>
@@ -201,7 +206,7 @@ export function HotelSportifStJorioz() {
               >
                 <img
                   src={project.images.map}
-                  alt="Carte — Hôtel Les Tilleuls, Saint-Jorioz"
+                  alt="Carte · Hôtel Les Tilleuls, Saint-Jorioz"
                   loading="lazy"
                   className="w-full transition-transform duration-500 group-hover:scale-[1.02]"
                 />
@@ -212,8 +217,8 @@ export function HotelSportifStJorioz() {
       </section>
 
       {/* CTA */}
-      <section className="section-padding bg-cocoam-red text-cocoam-cream">
-        <div className="container-wide mx-auto max-w-4xl text-center">
+      <section className="section section-red">
+        <div className="section-inner container-wide mx-auto max-w-4xl text-center">
           <ScrollReveal>
             <h2 className="text-3xl font-bold md:text-4xl">
               Co-investir sur cette opération
@@ -224,7 +229,7 @@ export function HotelSportifStJorioz() {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button href="/contact" variant="cream">
-                Échanger avec l'équipe
+                {CTA_LABEL}
               </Button>
               <Link
                 to="/"

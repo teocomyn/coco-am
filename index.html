@@ -5,7 +5,7 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>COCOAM - Investissement et club-deals hôteliers</title>
+    <title>COCOAM · Investissement et club-deals hôteliers</title>
     <meta
       name="description"
       content="COCOAM source, structure, gère et préside des club-deals hôteliers. Une équipe de co-investisseurs 100% opérationnels."
@@ -14,30 +14,69 @@
       name="keywords"
       content="investissement hôtelier, club-deal hôtelier, asset management hôtelier, co-investissement hôtellerie"
     />
-    <meta property="og:title" content="COCOAM - Investissement et club-deals hôteliers" />
+    <meta property="og:title" content="COCOAM · Investissement et club-deals hôteliers" />
     <meta
       property="og:description"
       content="COCOAM source, structure, gère et préside des club-deals hôteliers. Une équipe de co-investisseurs 100% opérationnels."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/images/og-image.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap"
-      rel="stylesheet"
+    <meta property="og:url" content="https://cocoam.fr/" />
+    <meta property="og:image" content="https://cocoam.fr/images/og-image.png" />
+    <meta property="og:site_name" content="COCOAM" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="COCOAM · Investissement et club-deals hôteliers" />
+    <meta
+      name="twitter:description"
+      content="COCOAM source, structure, gère et préside des club-deals hôteliers. Une équipe de co-investisseurs 100% opérationnels."
     />
+    <meta name="twitter:image" content="https://cocoam.fr/images/og-image.png" />
+    <link rel="canonical" href="https://cocoam.fr/" />
+    <link rel="preconnect" href="https://cocoam.fr" crossorigin />
+    <link rel="preload" as="image" type="image/avif" href="/images/portfolio/residence-du-berry.avif" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href="/images/portfolio/residence-du-berry.webp" fetchpriority="high" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "COCOAM",
-        "description": "COCOAM source, structure, gère et préside des club-deals hôteliers.",
-        "url": "https://cocoam.fr",
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "Cocobiches"
-        }
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://cocoam.fr/#organization",
+            "name": "COCOAM",
+            "description": "COCOAM source, structure, gère et préside des club-deals hôteliers.",
+            "url": "https://cocoam.fr",
+            "email": "contact@cocoam.fr",
+            "telephone": "+33183640000",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "75008 Paris",
+              "addressLocality": "Paris",
+              "postalCode": "75008",
+              "addressCountry": "FR"
+            },
+            "founder": {
+              "@type": "Person",
+              "name": "François Comyn",
+              "jobTitle": "Président"
+            },
+            "parentOrganization": {
+              "@type": "Organization",
+              "name": "Cocobiches"
+            },
+            "sameAs": [
+              "https://www.linkedin.com/company/cocoam"
+            ]
+          },
+          {
+            "@type": "FinancialService",
+            "@id": "https://cocoam.fr/#financial-service",
+            "name": "COCOAM · Club-deals hôteliers",
+            "description": "Véhicule d'investissement hôtelier en club-deals. Co-investissement family office et investisseurs privés.",
+            "url": "https://cocoam.fr",
+            "areaServed": "FR",
+            "provider": { "@id": "https://cocoam.fr/#organization" }
+          }
+        ]
       }
     </script>
   </head>

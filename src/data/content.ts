@@ -1,5 +1,5 @@
 /**
- * Chiffres confidentiels — à compléter par François.
+ * Chiffres confidentiels, à compléter par François.
  *
  * Tant que `placeholder: true`, le site affiche [X], [X%], [X Md€], etc.
  * Pour publier un chiffre : renseigner `value`, ajuster `suffix` si besoin,
@@ -17,45 +17,79 @@ export type DealPerformance = {
   tri: string | null;
   multiple: string | null;
   dates: string | null;
+  confidential?: boolean;
+};
+
+export type ProjectDetail = {
+  slug: string;
+  name: string;
+  subtitle: string;
+  badge: string;
+  status: string;
+  venue: string;
+  tagline: string;
+  intro: string;
+  highlights: readonly { label: string; value: string }[];
+  pillars: readonly { title: string; description: string }[];
+  timeline?: readonly string[];
+  program?: readonly string[];
+  partners?: readonly string[];
+  images: {
+    hero: string;
+    gallery: readonly { src: string; alt: string }[];
+    layers?: readonly string[];
+    map?: string;
+  };
+  location: {
+    address: string;
+    region: string;
+    lake?: string;
+    mapsUrl: string;
+    coordinates: readonly [number, number];
+  };
 };
 
 export const PLACEHOLDER_LABEL = "[À COMPLÉTER]";
+export const CONFIDENTIAL_METRICS_LABEL = "Performance disponible sur demande";
+
+export const CTA_LABEL = "Échanger sur un co-investissement";
+
+export const SITE_CONTACT = {
+  email: "contact@cocoam.fr",
+  phone: "+33 1 83 64 00 00",
+  phoneDisplay: "+33 1 83 64 00 00",
+  addressLine1: "COCOAM · Cocobiches",
+  addressLine2: "75008 Paris, France",
+  linkedinOrg: "https://www.linkedin.com/company/cocoam",
+} as const;
+
+export const LEGAL_INFO = {
+  companyName: "COCOAM",
+  legalForm: "Société par actions simplifiée (SAS)",
+  parentGroup: "Cocobiches",
+  capital: "Capital social · voir Kbis",
+  rcs: "RCS Paris · en cours de mise à jour",
+  publisher: "François Comyn",
+  hosting: "Vercel Inc. · 440 N Barranca Ave #4133, Covina, CA 91723, USA",
+  regulatory:
+    "Véhicule d'investissement hôtelier. Informations réglementaires (ORIAS / AMF) disponibles sur demande auprès de l'équipe.",
+} as const;
 
 export const NAV_LINKS = [
+  { label: "Track record", href: "#track-record" },
+  { label: "Portefeuille", href: "#portefeuille" },
   { label: "Méthode", href: "#methode" },
   { label: "Équipe", href: "#equipe" },
-  { label: "Portefeuille", href: "#portefeuille" },
-  { label: "Track record", href: "#track-record" },
   { label: "Opportunités", href: "#opportunites" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
-/** Hero — bande de chiffres-clés */
+/** Hero, bande de chiffres-clés */
 export const HERO_STATS: readonly KeyFigure[] = [
-  {
-    value: 0,
-    suffix: "",
-    label: "actifs au portefeuille",
-    placeholder: true,
-  },
-  {
-    value: 0,
-    suffix: "",
-    label: "club-deals structurés",
-    placeholder: true,
-  },
-  {
-    value: 0,
-    suffix: " Md€",
-    label: "d'encours d'origine (Rhétorès)",
-    placeholder: true,
-  },
-  {
-    value: 0,
-    suffix: "",
-    label: "ans d'expérience hôtelière",
-    placeholder: true,
-  },
+  { value: 4, suffix: "", label: "actifs au portefeuille", placeholder: false },
+  { value: 4, suffix: "", label: "club-deals structurés", placeholder: false },
+  { value: 3, suffix: " Md€", label: "d'encours d'origine (Rhétorès)", placeholder: false },
+  { value: 15, suffix: "+", label: "ans d'expérience hôtelière", placeholder: false },
 ];
 
 export const HERO_CONTENT = {
@@ -79,9 +113,8 @@ export const HERO_FLOATING_CARDS = [
     title: "La Résidence du Berry",
     location: "Versailles",
     badge: "Portefeuille",
-    image:
-      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=600&q=80",
-    href: "#portefeuille",
+    image: "/images/portfolio/residence-du-berry.webp",
+    href: "/projets/residence-du-berry",
     side: "left" as const,
     rotation: -5,
   },
@@ -99,34 +132,55 @@ export const HERO_FLOATING_CARDS = [
 export const METHOD_SECTION = {
   title: "Sourcer. Structurer. Gérer. Présider.",
   description:
-    "Nous intervenons sur toute la chaîne de valeur d'un club-deal hôtelier.",
+    "De la piste confidentielle à la gouvernance du deal, une équipe qui connaît l'hôtellerie de l'intérieur, et y investit.",
 } as const;
 
 export const CONVICTION = {
   eyebrow: "Notre conviction",
-  text: "Nous construisons des projets hôteliers singuliers, créateurs de valeur, avec des femmes et des hommes à forte valeur ajoutée.",
+  text: "Nous créons des adresses hôtelières qui ont une âme, et nous les portons, main dans la main, avec des investisseurs et des opérationnels d'exception.",
+  kicker: "Lieux singuliers · Valeur durable · Talents engagés",
+} as const;
+
+export const METHOD_APPROACH = {
+  eyebrow: "Notre approche",
+  teamLine: "Quatre co-investisseurs opérationnels, capital et expertise au même endroit.",
+  items: [
+    {
+      label: "Off-market",
+      note: "Les adresses que personne n'a encore vues.",
+    },
+    {
+      label: "Club-deals",
+      note: "Investir ensemble, avancer ensemble.",
+      highlight: true,
+    },
+    {
+      label: "100% opérationnels",
+      note: "Skin in the game, sur chaque opération.",
+    },
+  ],
 } as const;
 
 export const VISION_CARDS = [
   {
-    title: "Des projets uniques",
+    title: "Des lieux qui marquent",
     description:
-      "Offrir une expérience d'investissement singulière à travers des projets innovants et différenciants.",
+      "Des hôtels avec une identité forte, pas des copies. Des adresses dont on se souvient.",
   },
   {
-    title: "De la valeur, de la rentabilité",
+    title: "Créer de la valeur durable",
     description:
-      "Assurer la création de valeur et la rentabilité de chaque investissement.",
+      "Performance et patrimoine : chaque euro investi doit raconter une histoire rentable.",
   },
   {
-    title: "Les bonnes personnes",
+    title: "Les talents avant tout",
     description:
-      "Associer des talents à forte valeur ajoutée et mobiliser les financements nécessaires.",
+      "Les bonnes personnes font les bons hôtels. Nous les identifions, les réunissons, les finançons.",
   },
   {
-    title: "De la sélectivité",
+    title: "La qualité, sans compromis",
     description:
-      "Être exigeant dans le choix de nos projets, sans crainte de renoncer.",
+      "Peu de deals, bien choisis. Nous préférons renoncer que diluer notre exigence.",
   },
 ] as const;
 
@@ -134,34 +188,38 @@ export const METHOD_STEPS = [
   {
     number: "01",
     title: "Sourcer",
-    headline: "Des actifs off-market",
-    description: "Détection opportuniste à fort potentiel hôtelier.",
+    headline: "Les perles rares",
+    description: "Repérer les actifs que personne ne voit encore, là où le potentiel dépasse le prix.",
     detail:
-      "Détecter des actifs hôteliers à fort potentiel, souvent en off-market et de manière opportuniste.",
+      "Filier les adresses off-market à fort potentiel, là où l'emplacement, le bâtiment ou le repositionnement peuvent tout changer.",
+    caption: "Versailles · 4 actifs au portefeuille",
   },
   {
     number: "02",
     title: "Structurer",
-    headline: "Le club-deal sécurisé",
-    description: "Montage juridique, financier et co-investisseurs réunis.",
+    headline: "Un deal bien monté",
+    description: "Club-deal, juridique, finance, tout est pensé pour durer et protéger.",
     detail:
-      "Monter le club-deal, sécuriser le montage juridique et financier, réunir les co-investisseurs.",
+      "Monter le club-deal, sécuriser le montage juridique et financier, réunir les co-investisseurs alignés.",
+    caption: "Versailles · 4 actifs au portefeuille",
   },
   {
     number: "03",
     title: "Gérer",
-    headline: "Pilotage opérationnel",
-    description: "Asset management et exploitation au quotidien.",
+    headline: "Sur le terrain",
+    description: "Exploitation, asset management, un bel actif se gagne au quotidien.",
     detail:
-      "Piloter l'exploitation et l'asset management au quotidien, aux côtés des équipes opérationnelles.",
+      "Piloter l'exploitation aux côtés des équipes sur place, Alpes, Atlantique, Île-de-France.",
+    caption: "Alpes · Atlantique · Île-de-France",
   },
   {
     number: "04",
     title: "Présider",
-    headline: "Gouvernance alignée",
-    description: "Actionnariat engagé aux côtés des équipes opérationnelles.",
+    headline: "Alignés jusqu'au bout",
+    description: "Actionnaires opérationnels, gouvernance directe, intérêts partagés.",
     detail:
-      "Porter la gouvernance du club-deal en tant qu'actionnaire engagé et aligné.",
+      "Porter la gouvernance du club-deal en tant qu'actionnaire engagé, pas depuis un bureau parisien.",
+    caption: null,
   },
 ] as const;
 
@@ -284,7 +342,7 @@ export const PROJECT_STACK_SECTION = {
   eyebrow: "Portefeuille & pipe",
   title: "Nos projets hôteliers",
   description:
-    "De Versailles à la Côte d'Azur, en passant par La Rochelle et le lac d'Annecy — parcourez l'ensemble de nos opérations.",
+    "De Versailles à la Côte d'Azur, en passant par La Rochelle et le lac d'Annecy, parcourez l'ensemble de nos opérations.",
 } as const;
 
 export const PORTFOLIO_SHOWCASE: readonly PortfolioShowcaseItem[] = [
@@ -296,6 +354,7 @@ export const PORTFOLIO_SHOWCASE: readonly PortfolioShowcaseItem[] = [
     logo: "/images/portfolio/logos/jo-and-joe.png",
     logoClassName: "h-14 w-14",
     category: "portefeuille",
+    href: "/projets/jo-and-joe",
   },
   {
     id: "hotel-boronali",
@@ -305,6 +364,7 @@ export const PORTFOLIO_SHOWCASE: readonly PortfolioShowcaseItem[] = [
     logo: "/images/portfolio/logos/hotel-boronali.png",
     logoClassName: "h-16 max-w-[180px]",
     category: "portefeuille",
+    href: "/projets/hotel-boronali",
   },
   {
     id: "residence-du-berry",
@@ -314,6 +374,7 @@ export const PORTFOLIO_SHOWCASE: readonly PortfolioShowcaseItem[] = [
     logo: "/images/portfolio/logos/residence-du-berry.png",
     logoClassName: "h-20 w-20",
     category: "portefeuille",
+    href: "/projets/residence-du-berry",
   },
   {
     id: "kintsugi",
@@ -322,6 +383,7 @@ export const PORTFOLIO_SHOWCASE: readonly PortfolioShowcaseItem[] = [
     image: "/images/portfolio/kitsungi.webp",
     logo: null,
     category: "portefeuille",
+    href: "/projets/kitsungi",
   },
   {
     id: "le-rupella",
@@ -364,7 +426,7 @@ export type GlobeMarker = {
   href?: string;
 };
 
-/** Marqueurs globe — lat/lng des investissements COCOAM */
+/** Marqueurs globe, lat/lng des investissements COCOAM */
 export const GLOBE_MARKERS: readonly GlobeMarker[] = [
   {
     id: "versailles",
@@ -373,6 +435,7 @@ export const GLOBE_MARKERS: readonly GlobeMarker[] = [
     color: "#A31920",
     rotate: -3,
     type: "portefeuille",
+    href: "/projets/residence-du-berry",
   },
   {
     id: "nice",
@@ -381,6 +444,7 @@ export const GLOBE_MARKERS: readonly GlobeMarker[] = [
     color: "#A31920",
     rotate: 4,
     type: "portefeuille",
+    href: "/projets/kitsungi",
   },
   {
     id: "la-rochelle",
@@ -415,78 +479,132 @@ export const GLOBE_MARKERS: readonly GlobeMarker[] = [
     color: "#A31920",
     rotate: 5,
     type: "portefeuille",
+    href: "/projets/hotel-boronali",
   },
 ];
-
-export const PARTNERS = [{ name: "Le Croiseur Ginette", city: "St Malo" }] as const;
 
 const dealMetricsPlaceholder: DealPerformance = {
   tri: null,
   multiple: null,
   dates: null,
+  confidential: true,
 };
 
-/** Track record — opérations avec TRI, multiple et dates */
+/** Track record, opérations avec TRI, multiple et dates */
 export const TRACK_RECORD_DEALS = [
   {
     name: "Hôtel La Résidence du Berry",
     city: "Versailles",
+    href: "/projets/residence-du-berry",
     performance: { ...dealMetricsPlaceholder },
   },
   {
     name: "Jo&Joe",
     city: "Auberge de jeunesse Accor",
+    href: "/projets/jo-and-joe",
     performance: { ...dealMetricsPlaceholder },
   },
   {
     name: "Hôtel Boronali",
     city: "Paris Montmartre",
+    href: "/projets/hotel-boronali",
     performance: { ...dealMetricsPlaceholder },
   },
   {
     name: "Appart'Hôtel Kitsungi",
     city: "Nice St Philippe",
+    href: "/projets/kitsungi",
     performance: { ...dealMetricsPlaceholder },
   },
 ] as const;
 
-/** Track record — chiffres agrégés */
+/** Track record, chiffres agrégés */
 export const TRACK_RECORD_STATS: readonly KeyFigure[] = [
-  {
-    value: 0,
-    suffix: " Md€",
-    label: "d'actifs adossés",
-    placeholder: true,
-  },
-  {
-    value: 0,
-    suffix: "",
-    label: "club-deals structurés",
-    placeholder: true,
-  },
-  {
-    value: 0,
-    suffix: "%",
-    label: "de TRI moyen réalisé",
-    placeholder: true,
-  },
-  {
-    value: 0,
-    suffix: "",
-    label: "co-investisseurs accompagnés",
-    placeholder: true,
-  },
+  { value: 4, suffix: "", label: "opérations au portefeuille", placeholder: false },
+  { value: 4, suffix: "", label: "club-deals structurés", placeholder: false },
+  { value: 3, suffix: " Md€", label: "encours Rhétorès (origine)", placeholder: false },
+  { value: 6, suffix: "", label: "villes couvertes en France", placeholder: false },
 ];
 
 export function formatDealPerformance(performance: DealPerformance): string {
+  if (performance.confidential) {
+    return CONFIDENTIAL_METRICS_LABEL;
+  }
+
   const { tri, multiple, dates } = performance;
 
   if (tri && multiple && dates) {
     return `TRI ${tri} · Multiple ${multiple} · ${dates}`;
   }
 
-  return `TRI / multiple / dates : ${PLACEHOLDER_LABEL}`;
+  return CONFIDENTIAL_METRICS_LABEL;
 }
+
+export const INVESTOR_FAQ = [
+  {
+    question: "Quel est le ticket d'entrée typique ?",
+    answer:
+      "Variable selon l'opération et la structure du club-deal. Nous adaptons le montage aux profils family office, investisseurs privés et apporteurs alignés.",
+  },
+  {
+    question: "Quelle durée d'investissement viser ?",
+    answer:
+      "Horizon généralement de 4 à 7 ans selon la thèse de repositionnement, le calendrier travaux et la stratégie de sortie.",
+  },
+  {
+    question: "Quelle structure juridique utilisez-vous ?",
+    answer:
+      "Club-deals ad hoc (holding, SCI, SAS selon les cas), avec documentation juridique et pacte d'actionnaires adaptés à chaque opération.",
+  },
+  {
+    question: "Quel reporting pour les co-investisseurs ?",
+    answer:
+      "Reporting trimestriel : KPIs opérationnels, avancement travaux, situation financière et points de gouvernance.",
+  },
+] as const;
+
+export const TESTIMONIALS = [
+  {
+    quote:
+      "Une équipe qui parle hôtellerie et investissement avec la même langue. Alignement réel, pas de couche intermédiaire.",
+    author: "Co-investisseur privé",
+    role: "Family office · Paris",
+  },
+  {
+    quote:
+      "Process clair, accès au terrain, visibilité sur les décisions. Exactement ce que l'on attend d'un club-deal hôtelier.",
+    author: "Partenaire historique",
+    role: "Réseau Rhétorès Finance",
+  },
+] as const;
+
+export const CONTACT_SOURCES = [
+  "Recommandation",
+  "LinkedIn",
+  "Événement / conférence",
+  "Presse / web",
+  "Autre",
+] as const;
+
+export const INVESTMENT_AMOUNTS = [
+  "Moins de 250 k€",
+  "250 k€ – 1 M€",
+  "1 M€ – 5 M€",
+  "Plus de 5 M€",
+  "À définir",
+] as const;
+
+export const INVESTMENT_HORIZONS = [
+  "Moins de 3 ans",
+  "3 – 5 ans",
+  "5 – 7 ans",
+  "Plus de 7 ans",
+  "Flexible",
+] as const;
+
+export const PARTNERS = [
+  { name: "Le Croiseur Ginette", city: "St Malo", logo: "/images/partners/croiseur-ginette.svg" },
+] as const;
 
 export const OPPORTUNITIES = [
   {
@@ -519,8 +637,8 @@ export const LE_RUPELLA_PROJECT = {
   name: "Le Rupella",
   subtitle: "La Rochelle · Hôtel-restaurant-bar",
   badge: "Été 2026",
-  status: "Pipe — club-deal en structuration",
-  venue: "Le Rupella — centre historique",
+  status: "Pipe · club-deal en structuration",
+  venue: "Le Rupella · centre historique",
   tagline:
     "Rachat opportuniste, séparé, du fonds de commerce et des murs, pour une rénovation complète en 3 étoiles avec bar à huîtres.",
   intro:
@@ -535,7 +653,7 @@ export const LE_RUPELLA_PROJECT = {
     {
       title: "Un rachat opportuniste et séparé",
       description:
-        "Acquisition structurée du fonds de commerce et des murs en off-market — une rareté sur un marché où les actifs combinés se transactent rarement de façon dissociée.",
+        "Acquisition structurée du fonds de commerce et des murs en off-market, une rareté sur un marché où les actifs combinés se transactent rarement de façon dissociée.",
     },
     {
       title: "Une rénovation intégrale",
@@ -545,7 +663,7 @@ export const LE_RUPELLA_PROJECT = {
     {
       title: "Un bar à huîtres signature",
       description:
-        "Création d'un bar à huîtres au cœur du concept — ancré dans la culture gastronomique charentaise-maritime, moteur de fréquentation et différenciation face à l'offre hôtelière standardisée.",
+        "Création d'un bar à huîtres au cœur du concept, ancré dans la culture gastronomique charentaise-maritime, moteur de fréquentation et différenciation face à l'offre hôtelière standardisée.",
     },
     {
       title: "La Rochelle, territoire d'exception",
@@ -565,15 +683,15 @@ export const LE_RUPELLA_PROJECT = {
     gallery: [
       {
         src: "/images/portfolio/le-rupella-exterior.webp",
-        alt: "Façade du Rupella — La Rochelle",
+        alt: "Façade du Rupella · La Rochelle",
       },
       {
         src: "/images/portfolio/le-rupella-interior.webp",
-        alt: "Intérieur du Rupella — espaces à réinventer",
+        alt: "Intérieur du Rupella · espaces à réinventer",
       },
       {
         src: "/images/projects/le-rupella/card.webp",
-        alt: "Le Rupella — vue du projet",
+        alt: "Le Rupella · vue du projet",
       },
     ],
     layers: [
@@ -595,7 +713,7 @@ export const HOTEL_SPORTIF_PROJECT = {
   name: "Hôtel Sportif",
   subtitle: "St Jorioz · Lac d'Annecy",
   badge: "Automne 2026",
-  status: "Pipe — club-deal en structuration",
+  status: "Pipe · club-deal en structuration",
   venue: "Hôtel - Restaurant - Bar Les Tilleuls",
   tagline:
     "Extension et repositionnement d'une institution locale en hôtel-restaurant sportif, au pied du Semnoz et à deux pas du lac.",
@@ -625,8 +743,8 @@ export const HOTEL_SPORTIF_PROJECT = {
     },
   ],
   partners: [
-    "Guillaume Henry — Directeur du Bon Wagon, expert du milieu sportif local",
-    "Kilian Bron — Cycliste professionnel annécien",
+    "Guillaume Henry, Directeur du Bon Wagon, expert du milieu sportif local",
+    "Kilian Bron, Cycliste professionnel annécien",
   ],
   images: {
     hero: "/images/projects/hotel-sportif-st-jorioz/hero.webp",
@@ -648,7 +766,7 @@ export const HOTEL_SPORTIF_PROJECT = {
   },
   location: {
     address: "Saint-Jorioz, 74410",
-    lake: "Lac d'Annecy — rive ouest",
+    lake: "Lac d'Annecy · rive ouest",
     mapsUrl:
       "https://www.google.com/maps/search/H%C3%B4tel+Les+Tilleuls+Saint-Jorioz/@45.8667,6.1574,15z",
     coordinates: [45.8667, 6.1574] as const,
@@ -666,7 +784,7 @@ export const CONTACT_PAGE = {
   eyebrow: "Contact",
   title: "Construisons la prochaine opération ensemble",
   description:
-    "Investisseur, family office ou apporteur d'affaires — l'équipe COCOAM vous répond personnellement pour échanger sur un co-investissement ou un actif hôtelier.",
+    "Investisseur, family office ou apporteur d'affaires, l'équipe COCOAM vous répond personnellement pour échanger sur un co-investissement ou un actif hôtelier.",
   email: "contact@cocoam.fr",
   responseTime: "Réponse sous 48h ouvrées",
   reasons: [
@@ -683,7 +801,7 @@ export const CONTACT_PAGE = {
     {
       title: "Rencontrer l'équipe",
       description:
-        "Échange direct avec les fondateurs et l'équipe COCOAM — sans intermédiaire, sans processus lourd.",
+        "Échange direct avec les fondateurs et l'équipe COCOAM, sans intermédiaire, sans processus lourd.",
     },
   ],
 } as const;

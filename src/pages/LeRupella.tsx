@@ -1,22 +1,36 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { LE_RUPELLA_PROJECT } from "@/data/content";
+import { CTA_LABEL, LE_RUPELLA_PROJECT } from "@/data/content";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { HalideTopoHero } from "@/components/ui/halide-topo-hero";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { usePageMeta } from "@/hooks/usePageMeta";
 
 const project = LE_RUPELLA_PROJECT;
 
 export function LeRupella() {
+  usePageMeta();
+
   useEffect(() => {
-    document.title = "Le Rupella — La Rochelle — COCOAM";
-    return () => {
-      document.title = "COCOAM - Investissement et club-deals hôteliers";
-    };
+    window.scrollTo(0, 0);
   }, []);
 
   return (
-    <main className="bg-cocoam-cream">
+    <main className="relative bg-cocoam-cream">
+      <div className="pointer-events-none absolute inset-x-0 top-[calc(var(--spacing-header)+env(safe-area-inset-top))] z-20 section-padding-x">
+        <div className="container-wide pointer-events-auto">
+          <Breadcrumbs
+            variant="dark"
+            items={[
+              { label: "Accueil", href: "/" },
+              { label: "Opportunités", href: "/#opportunites" },
+              { label: "Le Rupella" },
+            ]}
+          />
+        </div>
+      </div>
+
       <HalideTopoHero
         eyebrow="COCOAM · PIPE · LA ROCHELLE"
         title="LE"
@@ -30,11 +44,11 @@ export function LeRupella() {
           { label: "STATUT", value: "RÉNOVATION 3★" },
         ]}
         layers={project.images.layers}
-        cta={{ label: "Co-investir", href: "/contact" }}
+        cta={{ label: CTA_LABEL, href: "/contact" }}
       />
 
-      <section className="section-padding border-b border-cocoam-beige/60">
-        <div className="container-wide mx-auto max-w-5xl">
+      <section className="section section-cream border-b border-cocoam-beige/60">
+        <div className="section-inner container-wide mx-auto max-w-5xl">
           <ScrollReveal>
             <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
               <div>
@@ -70,12 +84,12 @@ export function LeRupella() {
         </div>
       </section>
 
-      <section className="section-padding bg-cocoam-beige/25">
-        <div className="container-wide mx-auto max-w-6xl">
+      <section className="section section-beige">
+        <div className="section-inner container-wide mx-auto max-w-6xl">
           <ScrollReveal>
             <h2 className="text-3xl font-bold text-cocoam-dark md:text-4xl">Le projet</h2>
             <p className="mt-4 max-w-2xl text-cocoam-dark/65">
-              Un actif à réinventer entièrement — de l'enveloppe immobilière à l'expérience
+              Un actif à réinventer entièrement, de l'enveloppe immobilière à l'expérience
               hôtelière, en passant par la restauration et le bar à huîtres.
             </p>
           </ScrollReveal>
@@ -99,8 +113,8 @@ export function LeRupella() {
         </div>
       </section>
 
-      <section className="section-padding">
-        <div className="container-wide mx-auto max-w-5xl">
+      <section className="section section-cream">
+        <div className="section-inner container-wide mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="text-3xl font-bold text-cocoam-dark md:text-4xl">Le concept</h2>
           </ScrollReveal>
@@ -129,8 +143,8 @@ export function LeRupella() {
         </div>
       </section>
 
-      <section className="section-padding border-y border-cocoam-beige/60 bg-cocoam-beige/20">
-        <div className="container-wide mx-auto max-w-5xl">
+      <section className="section section-beige border-y border-cocoam-beige/60">
+        <div className="section-inner container-wide mx-auto max-w-5xl">
           <ScrollReveal>
             <h2 className="text-2xl font-bold text-cocoam-dark md:text-3xl">Programme de l'opération</h2>
             <ul className="mt-8 space-y-4">
@@ -147,8 +161,8 @@ export function LeRupella() {
         </div>
       </section>
 
-      <section className="section-padding">
-        <div className="container-wide mx-auto max-w-5xl">
+      <section className="section section-cream">
+        <div className="section-inner container-wide mx-auto max-w-5xl">
           <ScrollReveal>
             <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
               <div>
@@ -175,7 +189,7 @@ export function LeRupella() {
               >
                 <img
                   src={project.images.hero}
-                  alt="Le Rupella — La Rochelle"
+                  alt="Le Rupella · La Rochelle"
                   loading="lazy"
                   className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                 />
@@ -185,8 +199,8 @@ export function LeRupella() {
         </div>
       </section>
 
-      <section className="section-padding bg-cocoam-red text-cocoam-cream">
-        <div className="container-wide mx-auto max-w-4xl text-center">
+      <section className="section section-red">
+        <div className="section-inner container-wide mx-auto max-w-4xl text-center">
           <ScrollReveal>
             <h2 className="text-3xl font-bold md:text-4xl">Co-investir sur Le Rupella</h2>
             <p className="mx-auto mt-5 max-w-2xl text-cocoam-cream/85">
@@ -195,7 +209,7 @@ export function LeRupella() {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button href="/contact" variant="cream">
-                Échanger avec l'équipe
+                {CTA_LABEL}
               </Button>
               <Link
                 to="/#opportunites"

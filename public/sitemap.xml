@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://cocoam.fr/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://cocoam.fr/mentions-legales</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://cocoam.fr/politique-confidentialite</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
+  <url><loc>https://cocoam.fr/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://cocoam.fr/contact</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://cocoam.fr/insights</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cocoam.fr/insights/comment-structurer-un-club-deal-hotelier</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cocoam.fr/insights/off-market-hotellerie</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cocoam.fr/investissement-hotelier/la-rochelle</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cocoam.fr/investissement-hotelier/versailles</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cocoam.fr/projets/le-rupella</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cocoam.fr/projets/hotel-sportif-st-jorioz</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cocoam.fr/projets/residence-du-berry</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cocoam.fr/projets/jo-and-joe</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cocoam.fr/projets/hotel-boronali</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cocoam.fr/projets/kitsungi</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cocoam.fr/mentions-legales</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://cocoam.fr/politique-confidentialite</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

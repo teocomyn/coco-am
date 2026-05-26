@@ -105,53 +105,53 @@ export function TeamSection({ eyebrow, title, description, groups }: TeamSection
   let memberIndex = 0;
 
   return (
-    <section className="section-padding">
-      <div className="container-wide mx-auto max-w-5xl border-t border-cocoam-beige px-0">
+    <>
+      <div className="border-t border-cocoam-beige">
         <span className="-ml-1 -mt-3.5 block w-max bg-cocoam-cream px-4 text-xs font-bold uppercase tracking-[0.28em] text-cocoam-red md:-ml-2 md:px-6 md:text-sm">
           {eyebrow}
         </span>
-
-        <div className="mt-10 gap-8 sm:grid sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:mt-16 md:gap-12">
-          <h2 className="text-3xl font-bold leading-tight text-cocoam-dark md:text-4xl lg:text-[2.75rem]">
-            {title}
-          </h2>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-cocoam-dark/65 sm:mt-0 md:text-lg">
-            {description}
-          </p>
-        </div>
-
-        <div className="mt-14 space-y-14 md:mt-20 md:space-y-16">
-          {groups.map((group) => {
-            const gridClass =
-              group.variant === "lead"
-                ? "grid gap-x-6 gap-y-12 sm:grid-cols-2"
-                : "grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3";
-
-            return (
-              <div key={group.title}>
-                <h3 className="mb-6 border-t border-cocoam-beige/80 pt-6 text-sm font-bold uppercase tracking-[0.22em] text-cocoam-dark/50">
-                  {group.title}
-                </h3>
-                <div className={gridClass}>
-                  {group.members.map((member) => {
-                    const card = (
-                      <TeamMemberCard
-                        key={member.name}
-                        member={member}
-                        index={memberIndex}
-                        variant={group.variant}
-                      />
-                    );
-                    memberIndex += 1;
-                    return card;
-                  })}
-                </div>
-              </div>
-            );
-          })}
-        </div>
       </div>
-    </section>
+
+      <div className="stack-lg gap-8 sm:grid sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-12">
+        <h2 className="text-3xl font-bold leading-tight text-cocoam-dark md:text-4xl lg:text-[2.75rem]">
+          {title}
+        </h2>
+        <p className="mt-4 max-w-xl text-base leading-relaxed text-cocoam-dark/65 sm:mt-0 md:text-lg">
+          {description}
+        </p>
+      </div>
+
+      <div className="stack-xl space-y-12 md:space-y-14">
+        {groups.map((group) => {
+          const gridClass =
+            group.variant === "lead"
+              ? "grid gap-x-6 gap-y-12 sm:grid-cols-2"
+              : "grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3";
+
+          return (
+            <div key={group.title}>
+              <h3 className="mb-6 border-t border-cocoam-beige/80 pt-6 text-sm font-bold uppercase tracking-[0.22em] text-cocoam-dark/50">
+                {group.title}
+              </h3>
+              <div className={gridClass}>
+                {group.members.map((member) => {
+                  const card = (
+                    <TeamMemberCard
+                      key={member.name}
+                      member={member}
+                      index={memberIndex}
+                      variant={group.variant}
+                    />
+                  );
+                  memberIndex += 1;
+                  return card;
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </>
   );
 }
 
