@@ -194,8 +194,14 @@ export const PORTFOLIO_PROJECTS: readonly ProjectDetail[] = [
       "Suivi asset management",
     ],
     images: {
-      hero: "/images/portfolio/kitsungi.webp",
-      gallery: [{ src: "/images/portfolio/kitsungi.webp", alt: "Appart'Hôtel Kitsungi · Nice" }],
+      hero: "/images/projects/kitsungi/lounge-hero.webp",
+      map: "/images/projects/kitsungi/lounge-hero.webp",
+      gallery: [
+        {
+          src: "/images/projects/kitsungi/lounge-gallery.webp",
+          alt: "Appart'Hôtel Kitsungi · espace lounge & petit-déjeuner · Nice St Philippe",
+        },
+      ],
     },
     location: {
       address: "Nice, St Philippe",

@@ -4,6 +4,7 @@ import { animate, motion, useMotionValue } from "motion/react";
 import type { PortfolioShowcaseItem } from "@/data/content";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { cn } from "@/lib/utils";
 
 function ChevronLeftIcon({ className }: { className?: string }) {
@@ -31,21 +32,32 @@ function MapPinIcon({ className }: { className?: string }) {
   );
 }
 
-function PortfolioSliderCard({ item }: { item: PortfolioShowcaseItem }) {
+function PortfolioSliderCard({
+  item,
+  stacked = false,
+}: {
+  item: PortfolioShowcaseItem;
+  stacked?: boolean;
+}) {
   const categoryLabel = item.badge ?? (item.category === "pipe" ? "Pipe" : "Portefeuille");
 
   const card = (
     <motion.div
-      className="h-[380px] w-[min(82vw,300px)] shrink-0 sm:w-[300px]"
-      whileHover={{ y: -8, transition: { duration: 0.28 } }}
+      className={cn(
+        "shrink-0",
+        stacked ? "h-auto min-h-[380px] w-full" : "h-[380px] w-[min(82vw,300px)] sm:w-[300px]",
+      )}
+      whileHover={stacked ? undefined : { y: -8, transition: { duration: 0.28 } }}
     >
       <Card className="group relative flex h-full flex-col overflow-hidden rounded-sm border-cocoam-beige/80 bg-cocoam-cream/90 shadow-sm transition-all duration-500 hover:border-cocoam-red/30 hover:shadow-xl hover:shadow-cocoam-red/5">
         <div className="relative h-44 overflow-hidden">
-          <motion.img
+          <OptimizedImage
             src={item.image}
-            alt=""
-            loading="lazy"
+            alt={item.name}
+            width={600}
+            height={375}
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+            sizes="(max-width: 640px) 82vw, 300px"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-cocoam-dark/70 via-cocoam-dark/15 to-transparent" />
 
@@ -142,50 +154,58 @@ export function PortfolioCardsSlider({
   if (items.length === 0) return null;
 
   return (
-    <div className={cn("group/slider relative", className)}>
-      {items.length > 1 && (
-        <>
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-20 flex items-center opacity-0 transition-opacity duration-300 group-hover/slider:pointer-events-auto group-hover/slider:opacity-100">
-            <button
-              type="button"
-              onClick={() => scrollTo("left")}
-              className="pointer-events-auto ml-1 flex h-10 w-10 items-center justify-center rounded-full border border-cocoam-beige/80 bg-cocoam-cream/90 shadow-md backdrop-blur-sm transition-all hover:scale-105 hover:border-cocoam-red/25 active:scale-95"
-              aria-label="Faire défiler vers la gauche"
-            >
-              <ChevronLeftIcon className="h-5 w-5 text-cocoam-dark" />
-            </button>
-          </div>
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-20 flex items-center opacity-0 transition-opacity duration-300 group-hover/slider:pointer-events-auto group-hover/slider:opacity-100">
-            <button
-              type="button"
-              onClick={() => scrollTo("right")}
-              className="pointer-events-auto mr-1 flex h-10 w-10 items-center justify-center rounded-full border border-cocoam-beige/80 bg-cocoam-cream/90 shadow-md backdrop-blur-sm transition-all hover:scale-105 hover:border-cocoam-red/25 active:scale-95"
-              aria-label="Faire défiler vers la droite"
-            >
-              <ChevronRightIcon className="h-5 w-5 text-cocoam-dark" />
-            </button>
-          </div>
-        </>
-      )}
+    <>
+      <div className={cn("flex flex-col gap-4 md:hidden", className)}>
+        {items.map((item) => (
+          <PortfolioSliderCard key={item.id} item={item} stacked />
+        ))}
+      </div>
 
-      <motion.div
-        ref={containerRef}
-        className="-mx-1 cursor-grab overflow-hidden px-1 py-2 active:cursor-grabbing"
-        whileTap={{ cursor: "grabbing" }}
-      >
+      <div className={cn("group/slider relative hidden md:block", className)}>
+        {items.length > 1 && (
+          <>
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-20 flex items-center opacity-0 transition-opacity duration-300 group-hover/slider:pointer-events-auto group-hover/slider:opacity-100">
+              <button
+                type="button"
+                onClick={() => scrollTo("left")}
+                className="pointer-events-auto ml-1 flex h-10 w-10 items-center justify-center rounded-full border border-cocoam-beige/80 bg-cocoam-cream/90 shadow-md backdrop-blur-sm transition-all hover:scale-105 hover:border-cocoam-red/25 active:scale-95"
+                aria-label="Faire défiler vers la gauche"
+              >
+                <ChevronLeftIcon className="h-5 w-5 text-cocoam-dark" />
+              </button>
+            </div>
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-20 flex items-center opacity-0 transition-opacity duration-300 group-hover/slider:pointer-events-auto group-hover/slider:opacity-100">
+              <button
+                type="button"
+                onClick={() => scrollTo("right")}
+                className="pointer-events-auto mr-1 flex h-10 w-10 items-center justify-center rounded-full border border-cocoam-beige/80 bg-cocoam-cream/90 shadow-md backdrop-blur-sm transition-all hover:scale-105 hover:border-cocoam-red/25 active:scale-95"
+                aria-label="Faire défiler vers la droite"
+              >
+                <ChevronRightIcon className="h-5 w-5 text-cocoam-dark" />
+              </button>
+            </div>
+          </>
+        )}
+
         <motion.div
-          drag="x"
-          dragConstraints={{ right: 0, left: -width }}
-          dragElastic={0.08}
-          style={{ x }}
-          className="flex gap-4 sm:gap-5"
+          ref={containerRef}
+          className="-mx-1 cursor-grab overflow-hidden px-1 py-2 active:cursor-grabbing"
+          whileTap={{ cursor: "grabbing" }}
         >
-          {items.map((item) => (
-            <PortfolioSliderCard key={item.id} item={item} />
-          ))}
+          <motion.div
+            drag="x"
+            dragConstraints={{ right: 0, left: -width }}
+            dragElastic={0.08}
+            style={{ x }}
+            className="flex gap-5"
+          >
+            {items.map((item) => (
+              <PortfolioSliderCard key={item.id} item={item} />
+            ))}
+          </motion.div>
         </motion.div>
-      </motion.div>
-    </div>
+      </div>
+    </>
   );
 }
 

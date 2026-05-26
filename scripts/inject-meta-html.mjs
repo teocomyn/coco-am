@@ -99,7 +99,7 @@ const ROUTES = [
     path: "/projets/kitsungi",
     title: "Appart'Hôtel Kitsungi · COCOAM",
     description: "Actif hôtelier à Nice.",
-    image: `${SITE_URL}/images/portfolio/kitsungi.webp`,
+    image: `${SITE_URL}/images/projects/kitsungi/lounge-hero.webp`,
   },
 ];
 

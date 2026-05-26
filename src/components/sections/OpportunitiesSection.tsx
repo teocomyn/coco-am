@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { CTA_LABEL, OPPORTUNITIES } from "@/data/content";
+import { Button } from "@/components/ui/Button";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { Section } from "@/components/ui/Section";
@@ -62,12 +63,14 @@ export function OpportunitiesSection() {
       </div>
 
       <ScrollReveal delay={120}>
-        <p className="stack-lg text-base text-cocoam-dark/70">
-          Vous souhaitez co-investir sur une prochaine opération ?{" "}
-          <Link to="/contact" className="font-bold text-cocoam-red underline-offset-2 hover:underline">
-            {CTA_LABEL}.
-          </Link>
-        </p>
+        <div className="stack-lg flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-xl text-base text-cocoam-dark/70">
+            Vous souhaitez co-investir sur une prochaine opération ?
+          </p>
+          <Button href="/contact" className="w-full shrink-0 sm:w-auto">
+            {CTA_LABEL}
+          </Button>
+        </div>
       </ScrollReveal>
     </Section>
   );

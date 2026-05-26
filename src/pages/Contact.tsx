@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import {
   COMPLIANCE_DISCLAIMER,
   CONTACT_PAGE,
-  CTA_LABEL,
   INVESTOR_FAQ,
   RISK_WARNING,
   SITE_CONTACT,
@@ -83,9 +82,10 @@ export function Contact() {
                   <CocoamSymbol size={140} />
                 </div>
 
-                <p className="relative text-sm font-bold uppercase tracking-[0.22em] text-cocoam-red">
-                  {CTA_LABEL}
-                </p>
+                <p className="relative section-eyebrow">Formulaire</p>
+                <h2 className="relative mt-3 text-xl font-bold text-cocoam-dark md:text-2xl">
+                  Votre demande
+                </h2>
                 <p className="relative mt-2 text-sm text-cocoam-dark/55">
                   Tous les champs marqués * sont obligatoires.
                 </p>

@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "motion/react";
+import type { BreadcrumbItem } from "@/components/layout/Breadcrumbs";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { cn } from "@/lib/utils";
 
 export type HalideTopoHeroProps = {
@@ -10,13 +12,13 @@ export type HalideTopoHeroProps = {
   badge?: string;
   meta?: readonly { label: string; value: string }[];
   archive?: string;
+  footerNote?: string;
   tagline?: string;
+  breadcrumbs?: readonly BreadcrumbItem[];
   backHref?: string;
   backLabel?: string;
   cta?: { label: string; href: string; external?: boolean };
   layers: readonly string[];
-  coordinates?: string;
-  focalDepth?: string;
   className?: string;
 };
 
@@ -27,13 +29,13 @@ export function HalideTopoHero({
   badge,
   meta = [],
   archive,
+  footerNote,
   tagline,
+  breadcrumbs,
   backHref = "/#opportunites",
   backLabel = "← Opportunités",
   cta,
   layers,
-  coordinates = "46.1591° N · 1.1520° W",
-  focalDepth = "LA ROCHELLE",
   className,
 }: HalideTopoHeroProps) {
   const canvasRef = useRef<HTMLDivElement>(null);
@@ -103,53 +105,54 @@ export function HalideTopoHero({
         aria-hidden="true"
       />
 
-      <div className="pointer-events-none absolute inset-0 z-10 grid grid-cols-1 grid-rows-[auto_1fr_auto] p-5 pt-[calc(4.75rem+env(safe-area-inset-top))] md:grid-cols-2 md:p-10 md:pt-[calc(6rem+env(safe-area-inset-top))] lg:p-16">
-        <div className="flex items-start justify-between gap-4 md:col-span-2">
-          <div>
-            {backHref.startsWith("/") && !backHref.startsWith("//") ? (
-              <Link
-                to={backHref}
-                className="pointer-events-auto text-xs font-medium text-cocoam-cream/70 transition-colors hover:text-cocoam-cream"
-              >
-                {backLabel}
-              </Link>
+      <div className="pointer-events-none absolute inset-0 z-10 grid grid-cols-1 grid-rows-[auto_1fr_auto] p-5 pt-[calc(var(--spacing-header)+env(safe-area-inset-top)+1.25rem)] md:grid-cols-2 md:p-10 md:pt-[calc(var(--spacing-header)+env(safe-area-inset-top)+2rem)] lg:p-16">
+        <div className="flex items-start justify-between gap-6 md:col-span-2">
+          <div className="pointer-events-auto min-w-0">
+            {breadcrumbs ? (
+              <Breadcrumbs variant="dark" items={breadcrumbs} className="text-xs md:text-sm" />
             ) : (
-              <a
-                href={backHref}
-                className="pointer-events-auto text-xs font-medium text-cocoam-cream/70 transition-colors hover:text-cocoam-cream"
-              >
-                {backLabel}
-              </a>
+              <>
+                {backHref.startsWith("/") && !backHref.startsWith("//") ? (
+                  <Link
+                    to={backHref}
+                    className="text-xs font-medium text-white/70 transition-colors hover:text-white"
+                  >
+                    {backLabel}
+                  </Link>
+                ) : (
+                  <a
+                    href={backHref}
+                    className="text-xs font-medium text-white/70 transition-colors hover:text-white"
+                  >
+                    {backLabel}
+                  </a>
+                )}
+                <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.32em] text-white/50">
+                  {eyebrow}
+                </p>
+              </>
             )}
-            <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.32em] text-cocoam-cream/55">
-              {eyebrow}
-            </p>
           </div>
 
-          <div className="hidden text-right font-mono text-[10px] leading-relaxed text-cocoam-red md:block">
-            {meta.length > 0
-              ? meta.map((item) => (
-                  <div key={item.label}>
-                    {item.label}: {item.value}
-                  </div>
-                ))
-              : (
-                <>
-                  <div>COORD: {coordinates}</div>
-                  <div>SECTOR: {focalDepth}</div>
-                </>
-              )}
-          </div>
+          {meta.length > 0 && (
+            <div className="hidden shrink-0 text-right font-mono text-[10px] leading-relaxed text-cocoam-red/90 md:block">
+              {meta.map((item) => (
+                <div key={item.label}>
+                  {item.label}: {item.value}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col justify-center md:col-span-2 md:row-start-2">
           {badge && (
-            <span className="pointer-events-auto mb-5 inline-flex w-max rounded-sm bg-cocoam-red px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-cocoam-cream">
+            <span className="pointer-events-auto mb-4 inline-flex w-max rounded-sm border border-white/15 bg-white/5 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/90 backdrop-blur-sm">
               {badge}
             </span>
           )}
 
-          <h1 className="max-w-5xl text-[clamp(2.75rem,11vw,7.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.04em] mix-blend-difference">
+          <h1 className="max-w-5xl text-[clamp(2.75rem,11vw,7.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.04em] text-white">
             {title}
             {titleLine2 && (
               <>
@@ -160,20 +163,23 @@ export function HalideTopoHero({
           </h1>
 
           {tagline && (
-            <p className="mt-6 max-w-xl text-sm leading-relaxed text-cocoam-cream/75 md:text-base">
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/70 md:mt-6 md:text-base">
               {tagline}
             </p>
           )}
         </div>
 
-        <div className="mt-8 flex flex-col gap-6 self-end md:col-span-2 md:mt-0 md:flex-row md:items-end md:justify-between">
-          <div className="font-mono text-[10px] leading-relaxed text-cocoam-cream/50 md:text-xs">
-            {archive && <p className="text-cocoam-red/90">{archive}</p>}
-            <p className="mt-1 uppercase tracking-wider">Atlantique · Rénovation intégrale · 3★</p>
-          </div>
+        {(cta || archive || footerNote) && (
+          <div className="mt-8 flex flex-col gap-6 self-end md:col-span-2 md:mt-0 md:flex-row md:items-end md:justify-between">
+            {(archive || footerNote) && (
+              <div className="font-mono text-[10px] leading-relaxed text-white/45 md:text-xs">
+                {archive && <p>{archive}</p>}
+                {footerNote && <p className={archive ? "mt-1" : undefined}>{footerNote}</p>}
+              </div>
+            )}
 
-          {cta &&
-            (cta.external ? (
+            {cta &&
+              (cta.external ? (
               <a
                 href={cta.href}
                 target="_blank"
@@ -200,7 +206,8 @@ export function HalideTopoHero({
                 {cta.label}
               </a>
             ))}
-        </div>
+          </div>
+        )}
       </div>
 
       <div className="absolute inset-0 flex items-center justify-center overflow-hidden">

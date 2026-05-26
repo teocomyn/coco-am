@@ -53,6 +53,7 @@ export const PLACEHOLDER_LABEL = "[À COMPLÉTER]";
 export const CONFIDENTIAL_METRICS_LABEL = "Performance disponible sur demande";
 
 export const CTA_LABEL = "Échanger sur un co-investissement";
+export const CTA_LABEL_SHORT = "Co-investir";
 
 export const SITE_CONTACT = {
   email: "contact@cocoam.fr",
@@ -293,38 +294,11 @@ export const TEAM_MEMBERS: readonly TeamMember[] = [
 export const TEAM_LEADERS = TEAM_MEMBERS.filter((member) => member.tier === "lead");
 export const TEAM_CORE = TEAM_MEMBERS.filter((member) => member.tier === "member");
 
-export const PORTFOLIO_ASSETS = [
-  {
-    name: "Hôtel d'Angleterre",
-    city: "Versailles",
-    status: "100% Propriétaire",
-    kpis: PLACEHOLDER_LABEL,
-  },
-  {
-    name: "Hôtel du Jeu de Paume & Séminaire",
-    city: "Versailles",
-    status: "100% Propriétaire",
-    kpis: PLACEHOLDER_LABEL,
-  },
-  {
-    name: "Les Apparts de l'Oncle Louis",
-    city: "Versailles",
-    status: "Gestionnaire",
-    kpis: PLACEHOLDER_LABEL,
-  },
-  {
-    name: "Hôtel La Résidence du Berry",
-    city: "Versailles",
-    status: "Présidence du club-deal, actionnaire & co-gestionnaire",
-    kpis: PLACEHOLDER_LABEL,
-  },
-  {
-    name: "Appart'Hôtel Kitsungi",
-    city: "Nice St Philippe",
-    status: "Actionnaire du club-deal & asset management",
-    kpis: PLACEHOLDER_LABEL,
-  },
-] as const;
+export const COCOAM_ASSETS_SECTION = {
+  eyebrow: "Portefeuille",
+  title: "Les actifs de COCOAM",
+  description: "Un portefeuille hôtelier stratégique et performant",
+} as const;
 
 export type PortfolioShowcaseItem = {
   id: string;
@@ -380,7 +354,7 @@ export const PORTFOLIO_SHOWCASE: readonly PortfolioShowcaseItem[] = [
     id: "kintsugi",
     name: "Appart'Hôtel Kitsungi",
     subtitle: "Nice St Philippe",
-    image: "/images/portfolio/kitsungi.webp",
+    image: "/images/portfolio/kitsungi-lounge.webp",
     logo: null,
     category: "portefeuille",
     href: "/projets/kitsungi",

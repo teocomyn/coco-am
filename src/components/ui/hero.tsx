@@ -4,6 +4,7 @@ import {
   HERO_FLOATING_CARDS,
   HERO_HEADLINE,
   CTA_LABEL,
+  CTA_LABEL_SHORT,
 } from "@/data/content";
 import { Button } from "@/components/ui/Button";
 import { CocoamSymbol } from "@/components/ui/Logo";
@@ -214,12 +215,6 @@ function HeroIntro({
         align === "left" ? "text-left" : "text-center md:text-left"
       } ${className}`}
     >
-      {desktop && (
-        <div className="mb-5 flex items-center gap-3">
-          <span className="h-px w-8 bg-cocoam-red/30" />
-          <CocoamSymbol size={14} />
-        </div>
-      )}
       <p
         className={`leading-relaxed text-cocoam-dark/70 ${
           desktop ? "max-w-lg text-base leading-relaxed" : "text-[0.95rem] sm:text-base md:text-lg"
@@ -233,7 +228,14 @@ function HeroIntro({
         }`}
       >
         <Button href="/contact" className="w-full sm:w-auto">
-          {CTA_LABEL}
+          {desktop ? (
+            CTA_LABEL
+          ) : (
+            <>
+              <span className="md:hidden">{CTA_LABEL_SHORT}</span>
+              <span className="hidden md:inline">{CTA_LABEL}</span>
+            </>
+          )}
         </Button>
         <Button
           variant="outline"

@@ -6,7 +6,7 @@ export type BreadcrumbItem = {
 };
 
 type BreadcrumbsProps = {
-  items: BreadcrumbItem[];
+  items: readonly BreadcrumbItem[];
   className?: string;
   variant?: "light" | "dark";
 };
@@ -18,9 +18,9 @@ const variantStyles = {
     separator: "text-cocoam-dark/30",
   },
   dark: {
-    link: "text-cocoam-cream/75 hover:text-cocoam-cream focus-visible:outline-cocoam-cream",
-    current: "text-cocoam-cream",
-    separator: "text-cocoam-cream/40",
+    link: "text-white/80 hover:text-white focus-visible:outline-white",
+    current: "text-white",
+    separator: "text-white/50",
   },
 };
 

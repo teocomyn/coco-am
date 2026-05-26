@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { CTA_LABEL, LE_RUPELLA_PROJECT } from "@/data/content";
-import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { HalideTopoHero } from "@/components/ui/halide-topo-hero";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
@@ -18,30 +17,14 @@ export function LeRupella() {
 
   return (
     <main className="relative bg-cocoam-cream">
-      <div className="pointer-events-none absolute inset-x-0 top-[calc(var(--spacing-header)+env(safe-area-inset-top))] z-20 section-padding-x">
-        <div className="container-wide pointer-events-auto">
-          <Breadcrumbs
-            variant="dark"
-            items={[
-              { label: "Accueil", href: "/" },
-              { label: "Opportunités", href: "/#opportunites" },
-              { label: "Le Rupella" },
-            ]}
-          />
-        </div>
-      </div>
-
       <HalideTopoHero
-        eyebrow="COCOAM · PIPE · LA ROCHELLE"
         title="LE"
         titleLine2="RUPELLA"
         badge={project.badge}
         tagline={project.tagline}
-        archive="[ ARCHIVE 2026 · ATLANTIQUE ]"
-        meta={[
-          { label: "LATITUDE", value: "46.1591° N" },
-          { label: "LONGITUDE", value: "1.1520° W" },
-          { label: "STATUT", value: "RÉNOVATION 3★" },
+        breadcrumbs={[
+          { label: "Opportunités", href: "/#opportunites" },
+          { label: "Le Rupella" },
         ]}
         layers={project.images.layers}
         cta={{ label: CTA_LABEL, href: "/contact" }}

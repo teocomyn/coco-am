@@ -283,6 +283,7 @@ export function ContactForm({
           variant={styles.submit}
           disabled={!consent || loading}
           className="min-w-[10rem]"
+          arrow={false}
         >
           {loading ? "Envoi en cours…" : "Envoyer"}
         </Button>

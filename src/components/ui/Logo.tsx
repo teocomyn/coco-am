@@ -40,9 +40,9 @@ const heights: Record<NonNullable<LogoProps["size"]>, number> = {
   md: 36,
   lg: 52,
   xl: 180,
-  nav: 72,
+  nav: 64,
   navCompact: 48,
-  navMobile: 52,
+  navMobile: 56,
 };
 
 function logoSrc(variant: "red" | "cream", withBaseline: boolean) {

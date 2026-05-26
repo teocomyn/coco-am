@@ -1,10 +1,12 @@
 import { Suspense, lazy } from "react";
 import { Link } from "react-router-dom";
 import {
+  COCOAM_ASSETS_SECTION,
   GLOBE_MARKERS,
   PARTNERS,
   PORTFOLIO_SHOWCASE,
 } from "../../data/content";
+import { PortfolioCardsSlider } from "../ui/portfolio-cards-slider";
 import { PortfolioShowcase } from "../ui/portfolio-showcase";
 import { ScrollReveal } from "../ui/ScrollReveal";
 import { Section } from "../ui/Section";
@@ -35,20 +37,11 @@ export function Portfolio() {
   return (
     <Section id="portefeuille" tone="cream">
       <ScrollReveal>
-        <div className="section-intro">
-          <p className="section-eyebrow">Portefeuille</p>
-          <h2 className="stack-sm text-3xl font-bold leading-tight text-cocoam-dark md:text-4xl lg:text-5xl">
-            Un portefeuille hôtelier stratégique et performant
-          </h2>
-          <p className="stack-md text-base leading-relaxed text-cocoam-dark/65 md:text-lg">
+        <div className="stack-xl mx-auto w-full max-w-5xl xl:max-w-6xl">
+          <p className="text-base leading-relaxed text-cocoam-dark/65 md:text-lg">
             Nos investissements en France, de Versailles à la Côte d'Azur, avec un pipe actif sur
             l'Atlantique et les Alpes.
           </p>
-        </div>
-      </ScrollReveal>
-
-      <ScrollReveal delay={80}>
-        <div className="stack-xl mx-auto w-full max-w-5xl xl:max-w-6xl">
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12 xl:gap-16">
             <div className="mx-auto flex w-full max-w-sm flex-col items-center text-center lg:max-w-none">
               <Suspense fallback={<GlobeFallback />}>
@@ -110,8 +103,25 @@ export function Portfolio() {
       </ScrollReveal>
 
       <ScrollReveal delay={120}>
-        <div className="stack-xl">
-          <PortfolioShowcase title="Track record & portefeuille" items={PORTFOLIO_ITEMS} />
+        <div className="stack-xl border-t border-cocoam-beige pt-10 md:pt-12">
+          <div className="section-intro">
+            <p className="section-eyebrow">{COCOAM_ASSETS_SECTION.eyebrow}</p>
+            <h2 className="stack-sm text-3xl font-bold leading-tight text-cocoam-dark md:text-4xl lg:text-5xl">
+              {COCOAM_ASSETS_SECTION.title}
+            </h2>
+            <p className="stack-md text-base leading-relaxed text-cocoam-dark/65 md:text-lg">
+              {COCOAM_ASSETS_SECTION.description}
+            </p>
+          </div>
+
+          <div className="flex items-end justify-between gap-4">
+            <span className="text-[10px] font-semibold tabular-nums text-cocoam-red">
+              {String(PORTFOLIO_ITEMS.length).padStart(2, "0")} actif
+              {PORTFOLIO_ITEMS.length > 1 ? "s" : ""}
+            </span>
+          </div>
+
+          <PortfolioCardsSlider items={PORTFOLIO_ITEMS} />
         </div>
       </ScrollReveal>
 

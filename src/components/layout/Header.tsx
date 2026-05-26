@@ -47,8 +47,8 @@ export function Header() {
       <header className="site-header">
         <div className="site-header__inner container-wide mx-auto max-w-7xl">
           <Link to="/" aria-label="COCOAM, accueil" className="shrink-0" onClick={closeMenu}>
-            <Logo variant="red" size="navCompact" className="lg:hidden" />
-            <Logo variant="red" size="navCompact" className="hidden lg:block" />
+            <Logo variant="red" size="navMobile" className="lg:hidden" />
+            <Logo variant="red" size="nav" className="hidden lg:block" />
           </Link>
 
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Navigation principale">
@@ -64,7 +64,7 @@ export function Header() {
           </nav>
 
           <div className="hidden lg:block">
-            <Button variant="primary" onClick={scrollToContact}>
+            <Button variant="primary" size="sm" onClick={scrollToContact}>
               {CTA_LABEL}
             </Button>
           </div>

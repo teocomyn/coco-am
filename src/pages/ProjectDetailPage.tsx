@@ -37,12 +37,13 @@ export function ProjectDetailPage({ project }: { project: ProjectDetail }) {
 
         <div className="section-padding-x container-wide relative z-10 mx-auto flex min-h-[65vh] max-w-5xl flex-col justify-end pb-12 pt-[calc(var(--spacing-header)+env(safe-area-inset-top)+1rem)] md:min-h-[72vh] md:pb-14">
           <Breadcrumbs
+            variant="dark"
             items={[
               { label: "Accueil", href: "/" },
               { label: "Portefeuille", href: "/#portefeuille" },
               { label: project.name },
             ]}
-            className="mb-6 text-cocoam-cream/75"
+            className="mb-6"
           />
 
           <span className="mb-4 inline-flex w-max rounded-sm bg-cocoam-red px-3 py-1 text-xs font-bold uppercase tracking-wider text-cocoam-cream">
@@ -215,13 +216,13 @@ export function ProjectDetailPage({ project }: { project: ProjectDetail }) {
                 rel="noopener noreferrer"
                 className="group block overflow-hidden rounded-sm border border-cocoam-beige shadow-sm"
               >
-                <img
+                <OptimizedImage
                   src={project.images.map ?? project.images.hero}
                   alt={project.name}
-                  loading="lazy"
                   width={800}
                   height={500}
                   className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                 />
               </a>
             </div>
