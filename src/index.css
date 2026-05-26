@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cocoam-red: #a31920;
+  --color-cocoam-beige: #e8ddb1;
+  --color-cocoam-cream: #fdfaf0;
+  --color-cocoam-dark: #1a1a1a;
+  --font-sans: "Montserrat", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cocoam-cream text-cocoam-dark font-sans antialiased;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-cocoam-red) 25%, transparent);
+  }
+}
+
+@layer utilities {
+  .section-padding {
+    @apply px-6 py-20 md:px-10 md:py-28 lg:px-16 lg:py-32;
+  }
+
+  .container-narrow {
+    @apply mx-auto max-w-6xl;
+  }
+
+  .container-wide {
+    @apply mx-auto max-w-7xl;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes symbol-appear {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes halide-scroll-flow {
+  0%,
+  100% {
+    transform: translateX(-50%) scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: translateX(-50%) scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform: translateX(-50%) scaleY(1);
+    transform-origin: bottom;
+  }
+}
+
+.halide-scroll-hint {
+  animation: halide-scroll-flow 2s infinite ease-in-out;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.4s ease-out forwards;
+}
+
+.animate-symbol-appear {
+  animation: symbol-appear 0.8s ease-out forwards;
+}
